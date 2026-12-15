@@ -1,0 +1,215 @@
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	overflow: hidden;
+	background: #000;
+	font-family: system-ui, -apple-system, sans-serif;
+	user-select: none;
+}
+
+canvas {
+	display: block;
+	cursor: crosshair;
+	touch-action: none;
+}
+
+/* ---------- Toolbar ---------- */
+
+#toolbar {
+	position: fixed;
+	top: 10px;
+	left: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	background: rgba(20, 20, 20, 0.88);
+	padding: 8px;
+	border-radius: 8px;
+	border: 1px solid #333;
+	z-index: 10;
+}
+
+#toolbar button {
+	background: #222;
+	color: #ddd;
+	border: 1px solid #444;
+	padding: 6px 12px;
+	border-radius: 4px;
+	cursor: pointer;
+	text-align: left;
+	font-size: 13px;
+	transition: background 0.15s;
+}
+
+#toolbar button:hover { background: #333; }
+#toolbar button.active {
+	background: #2a5a8a;
+	border-color: #4a8aca;
+	color: #fff;
+}
+
+/* ---------- Tooltips ---------- */
+
+[data-tip] {
+	position: relative;
+}
+
+[data-tip]::after {
+	content: attr(data-tip);
+	position: absolute;
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	margin-top: 8px;
+	background: rgba(20, 20, 20, 0.96);
+	color: #ddd;
+	padding: 6px 10px;
+	border-radius: 4px;
+	border: 1px solid #444;
+	white-space: normal;
+	width: max-content;
+	max-width: 240px;
+	font-size: 12px;
+	line-height: 1.4;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.15s;
+	z-index: 100;
+	text-align: left;
+	font-weight: normal;
+}
+
+[data-tip]:hover::after {
+	opacity: 1;
+}
+
+/* Toolbar tooltips appear to the right */
+#toolbar button[data-tip]::after {
+	top: 50%;
+	left: 100%;
+	transform: translateY(-50%);
+	margin-top: 0;
+	margin-left: 8px;
+}
+
+/* Sim panel tooltips appear below */
+#sim button[data-tip]::after {
+	top: 100%;
+	left: 50%;
+	transform: translateX(-50%);
+	margin-top: 8px;
+}
+
+/* ---------- Parameters panel ---------- */
+
+#params {
+	position: fixed;
+	top: 10px;
+	left: 165px;
+	background: rgba(20, 20, 20, 0.92);
+	color: #ddd;
+	padding: 10px;
+	border-radius: 8px;
+	border: 1px solid #333;
+	min-width: 210px;
+	max-width: 280px;
+	display: none;
+	font-size: 13px;
+	z-index: 10;
+}
+
+.param-title {
+	font-weight: 600;
+	margin-bottom: 8px;
+	color: #fff;
+	border-bottom: 1px solid #444;
+	padding-bottom: 4px;
+}
+
+.param-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 4px;
+	gap: 8px;
+}
+
+.param-row label {
+	color: #aaa;
+	white-space: nowrap;
+}
+
+.param-row input,
+.param-row select {
+	width: 95px;
+	background: #111;
+	color: #ddd;
+	border: 1px solid #444;
+	border-radius: 3px;
+	padding: 2px 4px;
+	font-size: 12px;
+}
+
+.param-section {
+	margin-top: 8px;
+	padding-top: 6px;
+	border-top: 1px solid #333;
+}
+
+/* ---------- Simulation controls ---------- */
+
+#sim {
+	position: fixed;
+	top: 10px;
+	right: 10px;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	background: rgba(20, 20, 20, 0.88);
+	padding: 8px 12px;
+	border-radius: 8px;
+	border: 1px solid #333;
+	z-index: 10;
+}
+
+#startBtn {
+	background: #1a7a1a;
+	color: #fff;
+	border: none;
+	padding: 6px 14px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 13px;
+}
+#startBtn:hover { background: #2a9a2a; }
+
+#stopBtn {
+	background: #8a1a1a;
+	color: #fff;
+	border: none;
+	padding: 6px 14px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 13px;
+}
+#stopBtn:hover { background: #aa2a2a; }
+
+#clearBtn {
+	background: #4a3a1a;
+	color: #fff;
+	border: none;
+	padding: 6px 14px;
+	border-radius: 4px;
+	cursor: pointer;
+	font-size: 13px;
+}
+#clearBtn:hover { background: #6a5a2a; }
+
+#speed { width: 100px; accent-color: #4a8aca; }
+
+#speedLabel {
+	color: #ddd;
+	font-size: 12px;
+	min-width: 36px;
+}

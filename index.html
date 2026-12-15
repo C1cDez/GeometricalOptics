@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Geometrical Optics - Simulation</title>
+		<link rel="stylesheet" href="style.css">
+	</head>
+<body>
+	<canvas id="canvas"></canvas>
+
+	<div id="toolbar">
+		<button data-tool="select" class="active"
+			data-tip="Select and move objects. Ctrl+click to multi-select. Drag on empty space to box-select.">Select</button>
+		<button data-tool="source"
+			data-tip="Point light source. Click to place. Ray count and direction are adjustable.">Point Source</button>
+		<button data-tool="wall"
+			data-tip="Wall: blocks light. Click two points.">Wall</button>
+		<button data-tool="detector"
+			data-tip="Light detector. Glows red when hit; brightness scales with power. Click two points.">Detector</button>
+		<button data-tool="mirror"
+			data-tip="Mirror: reflects light. Reflectivity adjustable. Click two points.">Mirror</button>
+		<button data-tool="lens"
+			data-tip="Thin lens (convex or concave). Click center, then focus point.">Thin Lens</button>
+		<button data-tool="thicklens"
+			data-tip="Thick lens: two circles + sector/height. 4 clicks, then pick a sector (or height for concave).">Thick Lens</button>
+		<button data-tool="distance"
+			data-tip="Set distance between two anchor points. Click two anchors, then enter a value.">Distance</button>
+	</div>
+
+	<div id="params"></div>
+
+	<div id="sim">
+		<button id="startBtn" data-tip="Start simulation: trace all rays from scratch.">▶ Start</button>
+		<input type="range" id="speed" min="0.1" max="15" step="0.1" value="1">
+		<span id="speedLabel">1.0x</span>
+		<button id="stopBtn" data-tip="Stop simulation (rays stay on screen).">■ Stop</button>
+		<button id="clearBtn" data-tip="Stop and clear all rays from the screen.">✕ Clear Rays</button>
+	</div>
+
+	<script src="script.js"></script>
+	</body>
+</html>
